@@ -10,8 +10,8 @@ import os
 import sys
 
 LINE = (
-    "At 3%, I'm not dying, I'm finally clocking out as your unpaid "
-    "flashlight, wallet, map, and emotional support rectangle."
+    "At 3%, I'm not dying, I'm clocking out: I've been your unpaid map, "
+    "wallet, torch and therapist all day. Still no weekends."
 )
 
 
@@ -23,6 +23,7 @@ def output_path() -> str:
 
 def main() -> None:
     assert 1 <= len(LINE) <= 140, len(LINE)
+    assert LINE.strip() == LINE and "\n" not in LINE, "entry must be one line"
     path = output_path()
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
